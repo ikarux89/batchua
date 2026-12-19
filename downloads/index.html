@@ -285,7 +285,7 @@
       pill.textContent = 'Verifying...';
 
       try {
-        const res = await fetch('https://batchua.pages.dev/api/download', {
+        const res = await fetch('https://redakto.pages.dev/api/batchua/download', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ license_key, file }),
