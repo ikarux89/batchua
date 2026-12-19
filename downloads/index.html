@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BatchUA PRO &amp; Agency — Offline App &amp; Compliance Pack | OrdenTools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --topbar: #E9ECEF;
+      --ink: #111111;
+      --ink-strong: #111315;
+      --muted: #4E555E;
+      --border: #CBD2D9;
+      --green: #14532D;
+      --accent: #FF4F00;
+      --accent-hover: #D9532F;
+      --ok-bg: #ECFDF5;
+      --ok-border: #14532D;
+      --ok-text: #14532D;
+      --err-bg: #FEF2F2;
+      --err-border: #B91C1C;
+      --err-text: #991B1B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .ot-topbar {
+      background: var(--topbar);
+      border-bottom: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ot-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ot-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .ot-nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    .ot-nav a { color: var(--muted); text-decoration: none; }
+    .ot-nav a:hover { color: var(--ink); }
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 2px solid var(--ink-strong);
+      box-shadow: 6px 6px 0 var(--ink-strong);
+      padding: 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      background: rgba(20, 83, 45, 0.08);
+      border: 1px solid var(--green);
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    .dot { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    label {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--ink-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 3px 3px 0 var(--green);
+    }
+    .files { margin-top: 16px; display: grid; gap: 10px; }
+    .file-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 2px solid var(--ink-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 3px 3px 0 var(--ink-strong);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .file-btn:hover:not(:disabled) {
+      background: var(--green);
+      color: #F4F5F7;
+      transform: translate(-1px, -1px);
+    }
+    .file-btn:hover:not(:disabled) small,
+    .file-btn:hover:not(:disabled) .pill { color: #F4F5F7; }
+    .file-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .file-btn small { color: var(--muted); font-size: 12px; display: block; margin-top: 2px; }
+    .pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .msg {
+      margin-top: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border: 1.5px solid transparent;
+      display: none;
+    }
+    .msg.ok { display: block; background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .msg.err { display: block; background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .foot a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .foot a:hover { color: var(--accent-hover); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="ot-topbar">
+    <div class="ot-topbar-inner">
+      <a href="https://ordentools.com/" class="ot-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true" style="display:block;flex-shrink:0;">
+          <rect width="32" height="32" fill="#F4F5F7"/>
+          <rect x="2" y="2" width="28" height="28" stroke="#111111" stroke-width="2.5"/>
+          <rect x="6" y="6" width="9" height="9" fill="#111111"/>
+          <rect x="17" y="6" width="9" height="9" fill="#FF4F00"/>
+          <rect x="6" y="17" width="20" height="3" fill="#111111"/>
+          <rect x="14.5" y="17" width="3" height="9" fill="#111111"/>
+        </svg>
+        ORDENTOOLS <span style="color:#4E555E;font-weight:400;">/ 02 BATCHUA · PRO DOWNLOADS</span>
+      </a>
+      <div class="ot-nav">
+        <a href="https://batchua.ordentools.com/">WEB / PWA APP</a>
+        <a href="https://redakto.ordentools.com/">REDAKTO</a>
+        <a href="https://autonomos.ordentools.com/">AUTÓNOMOS</a>
+        <a href="https://pymes.ordentools.com/">PYMES</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main class="card">
+      <span class="badge"><span class="dot"></span>BatchUA PRO &amp; Agency · Always Latest Version</span>
+      <h1>Download Offline App &amp; Compliance Pack</h1>
+      <p>Paste your <strong>Gumroad License Key</strong> (from your receipt or Gumroad Library) and click any deliverable below. Re-downloading updates <strong>does not consume</strong> device activation slots.</p>
+
+      <label for="key">Gumroad License Key</label>
+      <input id="key" name="key" type="text" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off" required>
+
+      <div class="files" id="files">
+        <button type="button" class="file-btn" data-file="BatchUA-Offline-App.html">
+          <span><strong>BatchUA-Offline-App.html</strong><small>100% self-contained single-file offline HTML app (Mac, Windows, Linux)</small></span>
+          <span class="pill">Download ↓</span>
+        </button>
+        <button type="button" class="file-btn" data-file="BatchUA-Offline-QuickStart-Guide.pdf">
+          <span><strong>BatchUA-Offline-QuickStart-Guide.pdf</strong><small>Offline setup, PWA install, license activation &amp; IT verification</small></span>
+          <span class="pill">Download ↓</span>
+        </button>
+        <button type="button" class="file-btn" data-file="BatchUA-ADA-Title-II-EAA-Checklist-2027.pdf">
+          <span><strong>BatchUA-ADA-Title-II-EAA-Checklist-2027.pdf</strong><small>10-point WCAG 2.1 AA / PDF/UA / ADA Title II / EAA pre-flight checklist</small></span>
+          <span class="pill">Download ↓</span>
+        </button>
+        <button type="button" class="file-btn" data-file="BatchUA-IT-Privacy-Security-Sheet.pdf">
+          <span><strong>BatchUA-IT-Privacy-Security-Sheet.pdf</strong><small>Zero-upload privacy &amp; security attestation sheet for IT / DPO / Procurement</small></span>
+          <span class="pill">Download ↓</span>
+        </button>
+      </div>
+
+      <div id="msg" class="msg" role="status"></div>
+
+      <div class="foot">
+        <span>Questions? hola@ordentools.com</span>
+        <a href="https://batchua.ordentools.com/">Open Web / PWA App →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const keyInput = document.getElementById('key');
+    if (params.get('key')) keyInput.value = params.get('key').trim();
+
+    const buttons = Array.from(document.querySelectorAll('.file-btn'));
+    const msg = document.getElementById('msg');
+
+    function setMsg(text, kind) {
+      msg.textContent = text;
+      msg.className = 'msg ' + kind;
+    }
+
+    async function downloadFile(file, btn) {
+      const license_key = keyInput.value.trim();
+      if (!license_key) {
+        setMsg('Please paste your Gumroad license key first.', 'err');
+        keyInput.focus();
+        return;
+      }
+
+      buttons.forEach((b) => (b.disabled = true));
+      msg.className = 'msg';
+      const pill = btn.querySelector('.pill');
+      const prevText = pill.textContent;
+      pill.textContent = 'Verifying...';
+
+      try {
+        const res = await fetch('https://batchua.pages.dev/api/download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ license_key, file }),
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          setMsg(err.message || 'Invalid or refunded Gumroad license key.', 'err');
+          return;
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = file;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        setMsg(`Download started: ${file}`, 'ok');
+      } catch {
+        setMsg('Network error. Please try again.', 'err');
+      } finally {
+        pill.textContent = prevText;
+        buttons.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => downloadFile(btn.dataset.file, btn));
+    });
+  </script>
+</body>
+</html>
