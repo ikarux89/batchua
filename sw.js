@@ -1,11 +1,11 @@
 /* BatchUA Offline Service Worker — generated automatically on build */
-const CACHE_NAME = "batchua-offline-76bc7bc952";
+const CACHE_NAME = "batchua-offline-451945899b";
 const FONT_CACHE = 'batchua-fonts-v1';
 const PRECACHE_URLS = [
   "/",
   "/ada-title-ii-pdf-checker/",
+  "/assets/index-0utAJo6N.js",
   "/assets/index-CwjOC_Fk.css",
-  "/assets/index-g49K8ZxJ.js",
   "/assets/jszip-CEv0xxYE.js",
   "/assets/pdf.worker.min-iDqQPrd3.mjs",
   "/assets/pdfjs-D7FhZtRO.js",
@@ -14,7 +14,9 @@ const PRECACHE_URLS = [
   "/canvas-blackboard-pdf-accessibility-checker/",
   "/de/barrierefreie-pdf-pruefen-bfsg/",
   "/downloads/",
+  "/en/eaa-pdf-benchmark/",
   "/es/accesibilidad-pdf-lote-eaa/",
+  "/es/caso-practico-eaa/",
   "/favicon.svg",
   "/fr/accessibilite-pdf-lot-eaa/",
   "/icons/apple-touch-icon.png",
