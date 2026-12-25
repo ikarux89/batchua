@@ -1,10 +1,10 @@
 /* BatchUA Offline Service Worker — generated automatically on build */
-const CACHE_NAME = "batchua-offline-b0dc3abb28";
+const CACHE_NAME = "batchua-offline-48024e1f9d";
 const FONT_CACHE = 'batchua-fonts-v1';
 const PRECACHE_URLS = [
   "/",
   "/ada-title-ii-pdf-checker/",
-  "/assets/index-BMEHpwyv.js",
+  "/assets/index-B1oUxRET.js",
   "/assets/index-CwjOC_Fk.css",
   "/assets/jszip-CEv0xxYE.js",
   "/assets/pdf.worker.min-iDqQPrd3.mjs",
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
     event.respondWith(
       caches.open(FONT_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
+        const cached = await cache.match(request, { ignoreVary: true });
         const networkPromise = fetch(request)
           .then((res) => {
             if (res && res.ok) cache.put(request, res.clone());
@@ -123,7 +123,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/assets/')) {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
-        const cached = await cache.match(request);
+        const cached = await cache.match(request, { ignoreVary: true });
         if (cached) return cached;
         const response = await fetch(request);
         if (response && response.ok) {
@@ -138,7 +138,7 @@ self.addEventListener('fetch', (event) => {
   // Other same-origin static files: stale-while-revalidate
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(request, { ignoreSearch: true });
+      const cached = await cache.match(request, { ignoreSearch: true, ignoreVary: true });
       const networkFetch = fetch(request)
         .then((response) => {
           if (response && response.ok && !response.redirected) {
