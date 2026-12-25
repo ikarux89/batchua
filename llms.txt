@@ -1,0 +1,28 @@
+# BatchUA — Offline Bulk PDF Accessibility Checker (OrdenTools)
+
+> 100% offline bulk PDF accessibility triage and 1-click metadata Quick-Fix for ADA Title II (April 2027), WCAG 2.1 AA, PDF/UA, and EU EAA (UNE-EN 301 549, BFSG, RGAA, AgID, DigiToegankelijk). Runs locally in the browser or as a standalone `.html` app with zero file uploads.
+
+- Website: https://batchua.ordentools.com/
+- Parent studio (`llms.txt`): https://ordentools.com/llms.txt
+- Contact: hola@ordentools.com
+- Updated: 2026-12-25
+
+## Real Offline Benchmark (5 PDFs / 21 pages in 353 ms, zero uploads)
+- English benchmark: https://batchua.ordentools.com/en/eaa-pdf-benchmark/
+- Spanish case study: https://batchua.ordentools.com/es/caso-practico-eaa/
+- Highlights: scanned image-only OCR detection (`9/100`), Print-to-PDF untagged trap (`44/100`), 1-click metadata Quick-Fix (`77→100 PASS` in `4 ms`), automatic `/Sig` digital signature protection (`0` writes).
+
+## Key Localized & Vertical URLs
+- Home (EN): https://batchua.ordentools.com/
+- ADA Title II (April 2027): https://batchua.ordentools.com/ada-title-ii-pdf-checker/
+- Mac & Chromebook PAC Alternative: https://batchua.ordentools.com/mac-pdf-accessibility-checker/
+- PAC 2024 Bulk Alternative: https://batchua.ordentools.com/pac-2024-bulk-alternative/
+- Canvas & Blackboard (FERPA-safe): https://batchua.ordentools.com/canvas-blackboard-pdf-accessibility-checker/
+- Bulk PDF Metadata Fixer (`/Title`, `/Lang`, `DisplayDocTitle`): https://batchua.ordentools.com/bulk-pdf-metadata-title-lang-fixer/
+- Scanned Image-Only OCR Detector: https://batchua.ordentools.com/scanned-pdf-ocr-accessibility-checker/
+- Español (EAA / UNE-EN 301 549): https://batchua.ordentools.com/es/accesibilidad-pdf-lote-eaa/
+- Deutsch (BFSG / EU-EAA): https://batchua.ordentools.com/de/barrierefreie-pdf-pruefen-bfsg/
+- Français (RGAA / EAA): https://batchua.ordentools.com/fr/accessibilite-pdf-lot-eaa/
+- Italiano (AgID / EAA): https://batchua.ordentools.com/it/accessibilita-pdf-batch-eaa/
+- Nederlands (DigiToegankelijk / EAA): https://batchua.ordentools.com/nl/toegankelijkheid-pdf-controleren-eaa/
+- Sitemap (14 URLs): https://batchua.ordentools.com/sitemap.xml

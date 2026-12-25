@@ -1,5 +1,5 @@
 /* BatchUA Offline Service Worker — generated automatically on build */
-const CACHE_NAME = "batchua-offline-451945899b";
+const CACHE_NAME = "batchua-offline-8e2c88d271";
 const FONT_CACHE = 'batchua-fonts-v1';
 const PRECACHE_URLS = [
   "/",
