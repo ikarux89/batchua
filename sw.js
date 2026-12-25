@@ -1,11 +1,11 @@
 /* BatchUA Offline Service Worker — generated automatically on build */
-const CACHE_NAME = "batchua-offline-8e2c88d271";
+const CACHE_NAME = "batchua-offline-6360d9d019";
 const FONT_CACHE = 'batchua-fonts-v1';
 const PRECACHE_URLS = [
   "/",
   "/ada-title-ii-pdf-checker/",
-  "/assets/index-0utAJo6N.js",
   "/assets/index-CwjOC_Fk.css",
+  "/assets/index-nr612Quf.js",
   "/assets/jszip-CEv0xxYE.js",
   "/assets/pdf.worker.min-iDqQPrd3.mjs",
   "/assets/pdfjs-D7FhZtRO.js",
